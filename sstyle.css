@@ -1,0 +1,123 @@
+/* MASTER PAGE WRAPPER */
+.dashboard-page {
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MAIN LAYOUT (SIDEBAR + CONTENT) */
+.dashboard-layout {
+    flex: 1;
+    display: flex;
+    width: 100%;
+    background: #f4f4f4;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #900000;
+    color: white;
+    padding: 20px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    bottom: 0;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 20px;
+    padding-top: 110px;
+}
+
+/* FIXED HEADER INSIDE CONTENT */
+.dashboard-header {
+    position: fixed;
+    top: 60px; /* header.php height */
+    left: 260px; /* align with sidebar */
+    right: 0;
+    height: 70px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* STAT GRID */
+.stats-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* STAT CARD */
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.green { color: #28a745; }
+.orange { color: #f39c12; }
+.red { color: #c0392b; }
+
+/* CHART GRID */
+.charts-section {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        top: 0;
+    }
+
+    .dashboard-header {
+        left: 0;
+    }
+}
